@@ -1,6 +1,6 @@
 import axios from "axios";
-import type { AxiosResponse } from "axios";
 import type { Movie } from "../types/movie";
+
 const API_URL = "https://api.themoviedb.org/3/search/movie";
 
 interface FetchMoviesParams {
@@ -33,10 +33,7 @@ export async function fetchMovies({
     },
   };
 
-  const response: AxiosResponse<TMDBResponse> = await axios.get(
-    API_URL,
-    config
-  );
+  const response = await axios.get<TMDBResponse>(API_URL, config);
 
   return response.data.results;
 }
